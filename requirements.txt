@@ -1,2 +1,9 @@
-# Tested Windows x64 / CPython 3.12 environment, including transitive dependencies
--r verified_versions.txt
+# Streamlit Community Cloud, Linux x86_64, Python 3.12
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.8.0+cpu
+streamlit>=1.52,<2
+pandas>=2.2,<3.2
+numpy>=1.26,<2.4
+scikit-learn>=1.5,<2
+plotly>=6,<7
+shap>=0.48,<0.55

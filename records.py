@@ -1,5 +1,5 @@
 import csv,io,json,sqlite3
-from contextlib import closing
+from contextlib import closing,nullcontext
 from datetime import datetime,timezone
 from guard import *
 
@@ -19,7 +19,8 @@ def upload(content):
     return validate(pd.read_csv(io.StringIO(text),keep_default_na=False,na_values=['']))
 
 def query(statement,params=(),db=DB):
-    with closing(sqlite3.connect(db,timeout=10)) as con,con:
+    connection = nullcontext(db) if isinstance(db,sqlite3.Connection) else closing(sqlite3.connect(db,timeout=10))
+    with connection as con,con:
         con.execute('CREATE TABLE IF NOT EXISTS predictions (id INTEGER PRIMARY KEY, utc TEXT, record TEXT, model TEXT, version TEXT, score REAL, cutoff REAL, category TEXT, inputs TEXT)')
         if statement.startswith('SELECT'):
             return pd.read_sql_query(statement,con,params=params)

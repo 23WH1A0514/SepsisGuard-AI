@@ -16,7 +16,7 @@ if errorlevel 1 goto fail
 set "PY=.venv\Scripts\python.exe"
 "%PY%" -c "import sys;sys.exit(sys.version_info[:2]!=(3,12) or sys.maxsize<2**32)"
 if errorlevel 1 goto missing
-"%PY%" -m pip install --only-binary=:all: -r requirements.txt
+"%PY%" -m pip install --only-binary=:all: -r verified_versions.txt
 if errorlevel 1 goto fail
 "%PY%" -m pip check
 if errorlevel 1 goto fail

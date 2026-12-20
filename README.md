@@ -4,6 +4,10 @@ Early Sepsis Risk Assessment for ICU Patients Using Attention Based Transformer
 
 **Academic prototype for synthetic data only.** No real patient information. No diagnostic use, treatment guidance or clinical validation. This project classifies synthetic ICU summaries. The title describes the research goal. Genuine early forecasting is unavailable.
 
+### Public demo
+
+Community Cloud runs app.py on Python 3.12 with CPU dependencies from requirements.txt. Hosted prediction history is private to the current session and is lost on refresh or disconnect. Use fictional data only. The Windows launcher opts into persistent local history.
+
 ### Quick start for teammates
 
 Use a Windows x64 laptop, [Git for Windows](https://git-scm.com/download/win) and [64-bit Python 3.12](https://www.python.org/downloads/windows/) with the Python launcher and pip. A GPU, cloud account and database server are unnecessary. Allow several GB of free space and internet access for the first install. Use a short writable local path outside synced folders where possible.
@@ -36,11 +40,11 @@ In VS Code open the cloned folder and choose .venv\\Scripts\\python.exe under Py
 
 ### Reproduce the environment
 
-The tested environment uses Python 3.12.10 and CPU PyTorch. requirements.txt includes the full lock file verified_versions.txt. For a manual installation in a fresh checkout use the following commands. Original aggregate metrics live in models/baseline.json. No local log is required.
+The tested Windows environment uses Python 3.12.10 and CPU PyTorch. For a manual installation in a fresh checkout use the following commands. Original aggregate metrics live in models/baseline.json. No local log is required.
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r verified_versions.txt
 .\.venv\Scripts\python.exe -m pip check
 ```
 

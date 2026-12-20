@@ -1,3 +1,4 @@
+import os
 import streamlit as st
 import plotly.graph_objects as go
 import plotly.express as px
@@ -17,6 +18,10 @@ h1,h2,h3{letter-spacing:-.035em}
 teal,navy,red='#008479','#173d60','#c1444a'
 pages=['Home','Overview dashboard','Patient records','New patient prediction','Sepsis risk assessment','SHAP explainability','Model performance','Early detection research','Prediction history','About project']
 s=st.session_state
+local_history=os.environ.get('SEPSISGUARD_LOCAL_HISTORY')=='1'
+if not local_history and 'session_db' not in s:
+    s.session_db=sqlite3.connect(':memory:',check_same_thread=False)
+history_db=DB if local_history else s.session_db
 
 @st.cache_data
 def dataset():
@@ -103,7 +108,7 @@ with st.sidebar:
     st.caption(f'Validation threshold · {default:.6f}')
     custom=st.toggle('Override threshold',key='custom')
     cut=st.slider('Score cutoff',0.,1.,.5,.001,format='%.3f',key='cut') if custom else default
-    st.caption('Local workspace  •  CPU inference')
+    st.caption(('Local history' if local_history else 'Session-only history')+'  •  CPU inference')
 i=pages.index(page)
 st.caption('SEPSISGUARD AI   /   '+page.upper())
 st.info(NOTICE,icon=':material/science:')
@@ -205,7 +210,8 @@ elif i==4:
         st.caption('High when score ≥ threshold. Change the cutoff in the sidebar.')
         if st.button('Save to history',icon=':material/bookmark:',type='primary'):
             try:
-                st.success(f'Saved entry #{save(s.record,name,risk,cut,s.row)} locally.')
+                entry_id=save(s.record,name,risk,cut,s.row,history_db)
+                st.success(f'Saved entry #{entry_id} '+('locally.' if local_history else 'for this session only.'))
             except sqlite3.Error as e:
                 st.error(str(e))
         link('Explain this score',5,'analytics')
@@ -268,9 +274,9 @@ elif i==7:
     st.write('A genuine forecast requires dated observations, a known prediction time and a later onset label. Final stay duration is unknown during a live stay.')
     link('Assess current feature set',4,'monitor_heart')
 elif i==8:
-    st.caption('Only explicitly saved assessments appear here. Times are UTC. Stored locally in SQLite.')
+    st.caption('Times are UTC. '+('Stored locally in SQLite.' if local_history else 'Only this session can see these entries. Export before refreshing or closing the tab.'))
     try:
-        history=query('SELECT * FROM predictions ORDER BY id DESC')
+        history=query('SELECT * FROM predictions ORDER BY id DESC',(),history_db)
         if history.empty:
             st.info('No entries saved yet. Open an assessment and choose Save to history.')
             link('Open assessment',4,'monitor_heart')

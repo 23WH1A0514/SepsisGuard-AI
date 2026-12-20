@@ -1,5 +1,6 @@
 @echo off
 setlocal
+set "SEPSISGUARD_LOCAL_HISTORY=1"
 cd /d "%~dp0" || exit /b 1
 if not exist ".venv\Scripts\python.exe" call setup.bat
 if errorlevel 1 exit /b 1
