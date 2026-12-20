@@ -1,0 +1,2 @@
+# Tested Windows x64 / CPython 3.12 environment, including transitive dependencies
+-r verified_versions.txt

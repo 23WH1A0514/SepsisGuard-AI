@@ -1,0 +1,5 @@
+{
+  "description": "Original five-epoch verification, CPU, seed 42. Actual rows and predicted columns ordered 0, 1.",
+  "matrix": [[818, 32], [4, 146]],
+  "ROC_AUC": 0.9931
+}
